@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Cavab kartı</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2fb;color:#14213d;font:500 15px/1.35 Montserrat,system-ui,sans-serif;padding-bottom:90px}
+.w{max-width:560px;margin:0 auto;padding:0 10px}
+.top{background:#1b3a8a;color:#fff;padding:14px 16px;border-radius:0 0 14px 14px;margin:0 -10px 10px}.top h1{margin:0;font:800 20px Montserrat,Arial,sans-serif;letter-spacing:2px}.top span{font-size:12px;opacity:.9}
+.card2{background:#fff;border:1.5px solid #1b3a8a;border-radius:12px;margin:10px 0;overflow:hidden}.card2>h2{margin:0;background:#1b3a8a;color:#fff;font-size:12px;padding:6px 12px;letter-spacing:.5px}.card2 .bd{padding:10px 12px}
+label{display:block;font-size:12px;font-weight:700;color:#1b3a8a;margin:8px 0 3px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:1.5px solid #1b3a8a;border-radius:9px;background:#fff;color:#14213d}
+textarea{min-height:260px;resize:vertical}
+.chs{display:flex;gap:6px;flex-wrap:wrap}.chs button,.opt{font:700 16px Montserrat,Arial,sans-serif;min-width:44px;height:44px;border-radius:50%;border:1.5px solid #1b3a8a;background:#fff;color:#1b3a8a;padding:0}
+.chs button.on,.opt.on{background:#1b3a8a;color:#fff}
+.q{display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:1px solid #e3e8f4}.q:nth-child(even){background:#eef2fb}.q:last-child{border:0}
+.qn{width:34px;height:26px;border-radius:13px;background:#dfe7fa;color:#1b3a8a;font-weight:800;font-size:13px;text-align:center;line-height:26px;flex:none}
+.q .opts{display:flex;gap:7px;flex:1;justify-content:space-between}
+.tfq{padding:6px 8px;border-bottom:1px solid #e3e8f4}.tfq .sr{display:flex;align-items:center;gap:10px;margin:4px 0}.tfq .sr em{font-style:normal;width:40px;font-size:12px;font-weight:700;color:#1b3a8a}
+.big{display:block;width:100%;font:800 17px Montserrat,Arial,sans-serif;padding:14px;border:0;border-radius:12px;background:#1b3a8a;color:#fff;margin:12px 0}
+.g{background:#fff;color:#1b3a8a;border:1.5px solid #1b3a8a}
+#cnt{font-size:12px;color:#667;text-align:right}.er{color:#c62828;font-size:13px;font-weight:700;margin:6px 0}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}#ov>div{background:#fff;border-radius:14px;padding:18px;max-width:340px;width:100%;text-align:center}
+#res img{width:100%;border:1px solid #bbb;border-radius:8px}
+/* kart (şəkil üçün) */
+#stage{position:fixed;left:-9999px;top:0}
+.card{width:794px;height:1123px;background:#fff;color:#14213d;font:500 12px/1.3 Montserrat,"Segoe UI",Arial,sans-serif;position:relative;overflow:hidden}
+.card .top{background:#1b3a8a;color:#fff;padding:14px 28px;display:flex;justify-content:space-between;align-items:center;border-radius:0;margin:0}
+.card .top h1{margin:0;font:800 24px Montserrat,Arial,sans-serif;letter-spacing:3px}.card .top span{font-size:11px;opacity:.85;font-weight:600}
+.card .in{padding:12px 28px 0}
+.hd{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}.f{display:flex;align-items:flex-end;border-bottom:1.3px solid #1b3a8a;height:25px;gap:6px;white-space:nowrap;overflow:hidden}.f b{font-weight:700;font-size:11px;color:#1b3a8a}.f i{font-style:normal;font-size:12px;padding-bottom:1px}
+.gr{display:grid;grid-template-columns:320px 1fr;gap:10px;margin-top:12px}.col{display:flex;flex-direction:column;gap:10px}
+.g1{border:1.5px solid #1b3a8a;border-radius:10px;overflow:hidden}
+.cq{display:flex;align-items:center;height:29px;padding:0 6px;white-space:nowrap}.cq:nth-child(even){background:#eef2fb}
+.n{width:26px;height:20px;border-radius:10px;background:#dfe7fa;color:#1b3a8a;font-weight:800;font-size:11px;text-align:center;line-height:20px;margin-right:9px;flex:none}
+.b{display:inline-flex;width:20px;height:20px;border:1.5px solid #1b3a8a;border-radius:50%;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#1b3a8a;margin-right:7px;flex:none}
+.b.on{background:#1b3a8a;color:#fff}.ob{display:flex;align-items:center;gap:5px;border-bottom:1.3px solid #1b3a8a;height:32px;padding-bottom:2px;white-space:nowrap}.ob b{font-weight:700;font-size:11px;color:#1b3a8a;margin-right:4px}.ob .b{margin-right:0}
+.dg{display:flex;border:1.5px solid #1b3a8a;border-radius:10px;overflow:hidden}.dl{background:#1b3a8a;color:#fff;flex:none;display:flex;align-items:center;justify-content:center;font:700 11px/1.2 Montserrat,Arial,sans-serif;text-align:center;padding:4px}.dr{flex:1;padding:4px 6px}.gr3{display:flex;align-items:center;gap:3px;height:28px}
+.dg.cp .dl{width:42px;font-size:9px;padding:2px}.dg.cp .dr{padding:3px 4px}.dg.cp .gr3{gap:2px;height:20px}.dg.cp .bx{width:20px;height:17px;font:700 11px/15px Montserrat,Arial,sans-serif;margin-right:3px}.dg.cp .b{width:14px;height:14px;font-size:7.5px;margin-right:0}
+.gr3 .bx{border:1.3px solid #1b3a8a;border-radius:4px;text-align:center;background:#eef2fb;flex:none}
+.tf .n{margin-right:6px}.sub{display:inline-flex;align-items:center;margin-right:4px;font-size:9px;font-weight:700;color:#1b3a8a}.sub em{font-style:normal;display:inline-block;width:21px;margin-right:3px}.sub:last-child{margin-right:0}.sub .b{width:17px;height:17px;font-size:9px;margin-right:3px}
+.es{display:flex;flex-direction:column;margin-right:-10px;border:1.5px solid #1b3a8a;border-radius:10px;overflow:hidden}.es .h{background:#1b3a8a;color:#fff;font-weight:700;font-size:11px;padding:4px 10px;display:flex;justify-content:space-between}
+.etx{flex:1;min-height:0;padding:6px 10px 6px 12px;white-space:pre-wrap;word-break:break-word;overflow:hidden;font-family:Montserrat,Arial,sans-serif;font-weight:500;color:#14213d}
+.ft{position:absolute;left:0;right:0;bottom:0;background:#1b3a8a;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 28px;font-size:12px}
+.ic{width:22px;height:22px;background:#fff;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;margin-right:4px;vertical-align:middle}.lg{position:relative;width:16px;height:16px;display:block}.lg i{position:absolute;display:block;box-sizing:border-box}
+</style></head><body>
+<div class="w">
+<div class="top"><h1>CAVAB KARTI</h1><span id="exl">26 sual · 100 bal</span></div>
+<div id="form">
+<div class="card2"><h2>MƏLUMATLARIN</h2><div class="bd">
+<label>Ad-soyad</label><input type="text" id="ad" autocomplete="off">
+<label>Valideynin telefonu</label><input type="tel" id="tel" autocomplete="off">
+<label>Sinif</label><div class="chs" id="sinif"></div>
+<label>İxtisas qrupu</label><div class="chs" id="qrup"></div>
+<label>Məktəb (nömrə)</label><input type="tel" id="mekteb" maxlength="3" inputmode="numeric">
+<label>İngilis dili qrupu (nömrə)</label><input type="tel" id="iq" maxlength="3" inputmode="numeric">
+<label>İş №</label><input type="tel" id="no" maxlength="4" inputmode="numeric">
+</div></div>
+<div class="card2"><h2>SUALLAR 1–25</h2><div id="qs"></div></div>
+<div class="card2"><h2>26. ESSE</h2><div class="bd"><textarea id="es" placeholder="Essenı buraya yaz…"></textarea><div id="cnt"></div></div></div>
+<div class="er" id="er"></div>
+<button class="big" id="fin">Bitirdim</button>
+</div>
+<div id="res" style="display:none"><div class="card2"><div class="bd"><b id="rt">Cavab kartın hazırdır ✅</b><p style="font-size:13px;margin:6px 0">Aşağıdakı düymə ilə şəkli WhatsApp-la müəllimə göndər.</p><button class="big" id="sh">📤 Müəllimə göndər</button><button class="big g" id="dl">⬇ Şəkli yüklə</button><button class="big g" id="bk">✏ Düzəliş et</button></div></div><div class="card2"><div class="bd"><img id="im" alt="Cavab kartı"></div></div></div>
+</div>
+<div id="ov"><div><div id="ot" style="font-weight:700;margin-bottom:12px"></div><button class="big" id="y" style="margin:6px 0">Bəli</button><button class="big g" id="n" style="margin:6px 0">Xeyr</button></div></div>
+<div id="stage"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),TF=[4,21,25],L=["A","B","C","D","E"];
+const ex=decodeURIComponent((location.hash||"").slice(1)).slice(0,40);if(ex)$("exl").textContent=ex;
+const SK="kart1:"+ex;let S={ad:"",tel:"",sinif:"",qrup:"",mekteb:"",iq:"",no:"",a:{},es:""};
+try{Object.assign(S,JSON.parse(localStorage.getItem(SK)||"{}"))}catch(e){}
+const sv=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function chips(id,vals,key){const e=$(id);e.innerHTML=vals.map(v=>`<button data-v="${v}" class="${String(S[key])===String(v)?"on":""}">${v}</button>`).join("");e.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;S[key]=b.dataset.v;sv();chips(id,vals,key)}}
+chips("sinif",[5,6,7,8,9,10,11],"sinif");chips("qrup",[1,2,3,4,5],"qrup");
+["ad","tel","mekteb","iq","no"].forEach(k=>{const e=$(k);e.value=S[k]||"";e.oninput=()=>{if(["mekteb","iq","no"].includes(k))e.value=e.value.replace(/\D/g,"");S[k]=e.value;sv()}});
+$("es").value=S.es||"";const cn=()=>{$("cnt").textContent=($("es").value.trim().split(/\s+/).filter(Boolean).length)+" söz"};cn();$("es").oninput=()=>{S.es=$("es").value;sv();cn()};
+function drawQs(){let h="";for(let n=1;n<=25;n++){if(TF.includes(n)){const a=S.a[n]||[];h+=`<div class="tfq"><span class="qn">${n}</span>`+[0,1,2,3].map(i=>`<div class="sr"><em>${n}.${i+1}</em>${["A","B"].map(l=>`<button class="opt${a[i]===l?" on":""}" data-n="${n}" data-i="${i}" data-l="${l}">${l}</button>`).join("")}</div>`).join("")+`</div>`}else h+=`<div class="q"><span class="qn">${n}</span><div class="opts">${L.map(l=>`<button class="opt${S.a[n]===l?" on":""}" data-n="${n}" data-l="${l}">${l}</button>`).join("")}</div></div>`}$("qs").innerHTML=h}
+$("qs").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const n=+b.dataset.n,l=b.dataset.l;if(b.dataset.i!==undefined){const a=S.a[n]=S.a[n]||[];a[+b.dataset.i]=l}else S.a[n]=(S.a[n]===l?"":l);sv();const y=scrollY;drawQs();scrollTo(0,y)};drawQs();
+const bb=(l,on)=>`<span class="b${on?" on":""}">${l}</span>`;
+function cardHTML(){const s=S,f=(k,v)=>`<div class="f"><b>${k}:</b><i>${esc(v)}</i></div>`;
+ const ob=(t,vals,sel)=>`<div class="ob"><b>${t}:</b>${vals.map(v=>bb(v,String(sel||"")===String(v))).join("")}</div>`;
+ const dg=(t,val,N)=>{const d=String(val||"").replace(/\D/g,"");let rows="";for(let i=0;i<N;i++){const c=d[i]||"";rows+=`<div class="gr3"><span class="bx">${c}</span>${[0,1,2,3,4,5,6,7,8,9].map(n=>bb(n,c!==""&&c===String(n))).join("")}</div>`}return`<div class="dg cp"><div class="dl">${t}</div><div class="dr">${rows}</div></div>`};
+ const qrow=n=>{const a=s.a[n];if(TF.includes(n)){let h="";for(let i=0;i<4;i++)h+=`<span class="sub"><em>${n}.${i+1}</em>${["A","B"].map(l=>bb(l,a&&a[i]===l)).join("")}</span>`;return`<div class="cq tf"><span class="n">${n}</span>${h}</div>`}return`<div class="cq"><span class="n">${n}</span>${L.map(l=>bb(l,a===l)).join("")}</div>`};
+ let h="";[[1,4],[5,17],[18,21],[22,25]].forEach(([a,b])=>{let q="";for(let n=a;n<=b;n++)q+=qrow(n);h+=`<div class="g1">${q}</div>`});
+ return `<div class="card"><div class="top"><h1>CAVAB KARTI</h1><span>26 sual · 100 bal</span></div><div class="in"><div class="hd">${f("Ad-soyad",s.ad)}${f("Valideynin telefonu",s.tel)}</div><div class="hd" style="margin-top:8px">${ob("Sinif",[5,6,7,8,9,10,11],s.sinif)}${ob("İxtisas qrupu",[1,2,3,4,5],s.qrup)}</div><div class="hd" style="margin-top:8px;align-items:start;grid-template-columns:1fr 1fr 1fr;gap:6px 8px">${dg("Məktəb",s.mekteb,3)}${dg("İng. dili qrupu",s.iq,3)}${dg("İş №",s.no,4)}</div><div class="gr"><div class="col">${h}</div><div class="es"><div class="h">26. ESSE</div><div class="etx" id="etx"></div></div></div></div><div class="ft"><span><b>Vahid Vahidli</b> – 0506606047</span><span>ingilis.dili_vahid.m</span></div></div>`}
+const ask=t=>new Promise(r=>{$("ot").textContent=t;$("ov").style.display="flex";$("y").onclick=()=>{$("ov").style.display="none";r(true)};$("n").onclick=()=>{$("ov").style.display="none";r(false)}});
+let blob=null,fname="cavab-karti.jpg";
+async function build(){const st=$("stage");st.innerHTML=cardHTML();const t=$("etx");t.textContent=S.es||"";let fs=15;t.style.fontSize=fs+"px";t.style.lineHeight="1.4";while(fs>7&&t.scrollHeight>t.clientHeight+1){fs-=.5;t.style.fontSize=fs+"px"}const over=t.scrollHeight>t.clientHeight+1;
+ try{await document.fonts.ready}catch(e){}
+ const cv=await html2canvas(st.firstChild,{scale:2.5,backgroundColor:"#fff",useCORS:true,logging:false});
+ blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",.92));st.innerHTML="";return over}
+$("fin").onclick=async()=>{const er=$("er");er.textContent="";
+ const miss=[];if(!S.ad.trim())miss.push("ad-soyad");if(!S.sinif)miss.push("sinif");if(!S.qrup)miss.push("ixtisas qrupu");if(!S.mekteb)miss.push("məktəb");if(!S.iq)miss.push("ingilis dili qrupu");if(!S.no)miss.push("iş №");
+ if(miss.length){er.textContent="Doldurulmayıb: "+miss.join(", ");scrollTo(0,0);return}
+ let bos=0;for(let n=1;n<=25;n++){if(TF.includes(n)){for(let i=0;i<4;i++)if(!(S.a[n]&&S.a[n][i]))bos++}else if(!S.a[n])bos++}
+ if(!(await ask(bos?`${bos} cavab boş qalıb. Əminsən?`:"Əminsən?")))return;
+ $("fin").disabled=true;$("fin").textContent="Hazırlanır…";
+ try{const over=await build();fname=("karti-"+S.ad.trim().replace(/\s+/g,"-")+(ex?"-"+ex:"")+".jpg").replace(/[\/\\:*?"<>|]/g,"");$("im").src=URL.createObjectURL(blob);$("form").style.display="none";$("res").style.display="";scrollTo(0,0);if(over)$("rt").textContent="Cavab kartın hazırdır ✅ (esse çox uzundur, şrift kiçik oldu)"}
+ catch(e){er.textContent="Şəkil hazırlanmadı. Yenidən yoxla.";}
+ $("fin").disabled=false;$("fin").textContent="Bitirdim"};
+$("bk").onclick=()=>{$("res").style.display="none";$("form").style.display=""};
+$("sh").onclick=async()=>{if(!blob)return;const f=new File([blob],fname,{type:"image/jpeg"});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==="AbortError")return}$("dl").click()};
+$("dl").onclick=()=>{if(!blob)return;const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();a.remove()};
+</script></body></html>
