@@ -66,14 +66,21 @@ textarea{min-height:260px;resize:vertical}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const $=i=>document.getElementById(i),TF=[4,21,25],L=["A","B","C","D","E"];
-const ex=decodeURIComponent((location.hash||"").slice(1)).slice(0,40);if(ex)$("exl").textContent=ex;
-const SK="kart1:"+ex;let S={ad:"",tel:"",sinif:"",qrup:"",mekteb:"",iq:"",no:"",a:{},es:""};
+const hp=(location.hash||"").slice(1),ci=hp.indexOf("~");let ex="",PRE={};
+try{ex=decodeURIComponent(ci<0?hp:hp.slice(0,ci)).slice(0,40)}catch(e){}
+if(ci>=0){try{PRE=JSON.parse(decodeURIComponent(escape(atob(hp.slice(ci+1).replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){PRE={}}}
+if(ex)$("exl").textContent=ex;
+const SK="kart1:"+ex+"|"+(PRE.no||PRE.ad||"");let S={ad:"",tel:"",sinif:"",qrup:"",mekteb:"",iq:"",no:"",a:{},es:""};
 try{Object.assign(S,JSON.parse(localStorage.getItem(SK)||"{}"))}catch(e){}
+["ad","tel","sinif","qrup","mekteb","iq","no"].forEach(k=>{if(PRE[k])S[k]=String(PRE[k])});
 const sv=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function chips(id,vals,key){const e=$(id);e.innerHTML=vals.map(v=>`<button data-v="${v}" class="${String(S[key])===String(v)?"on":""}">${v}</button>`).join("");e.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;S[key]=b.dataset.v;sv();chips(id,vals,key)}}
 chips("sinif",[5,6,7,8,9,10,11],"sinif");chips("qrup",[1,2,3,4,5],"qrup");
 ["ad","tel","mekteb","iq","no"].forEach(k=>{const e=$(k);e.value=S[k]||"";e.oninput=()=>{if(["mekteb","iq","no"].includes(k))e.value=e.value.replace(/\D/g,"");S[k]=e.value;sv()}});
+(()=>{const hid=id=>{const e=$(id);if(!e)return;e.style.display="none";const l=e.previousElementSibling;if(l&&l.tagName==="LABEL")l.style.display="none"};let any=false;["ad","tel","sinif","qrup","mekteb","iq","no"].forEach(k=>{if(PRE[k]){hid(k);any=true}});
+ if(PRE.ad){$("form").insertAdjacentHTML("afterbegin",`<div class="card2"><div class="bd" style="font-weight:700">👤 ${esc(PRE.ad)}${PRE.sinif?" · "+esc(PRE.sinif)+"-ci sinif":""}<div style="font-weight:500;font-size:12px;color:#667;margin-top:3px">Məlumatların artıq yazılıb. Yalnız boş qalanları doldur, sonra sualları cavabla.</div></div></div>`)}
+ const bd=document.querySelector("#form .card2:nth-of-type(2)");if(any&&["ad","tel","sinif","qrup","mekteb","iq","no"].every(k=>PRE[k])){const c=$("ad").closest(".card2");if(c)c.style.display="none"}})();
 $("es").value=S.es||"";const cn=()=>{$("cnt").textContent=($("es").value.trim().split(/\s+/).filter(Boolean).length)+" söz"};cn();$("es").oninput=()=>{S.es=$("es").value;sv();cn()};
 function drawQs(){let h="";for(let n=1;n<=25;n++){if(TF.includes(n)){const a=S.a[n]||[];h+=`<div class="tfq"><span class="qn">${n}</span>`+[0,1,2,3].map(i=>`<div class="sr"><em>${n}.${i+1}</em>${["A","B"].map(l=>`<button class="opt${a[i]===l?" on":""}" data-n="${n}" data-i="${i}" data-l="${l}">${l}</button>`).join("")}</div>`).join("")+`</div>`}else h+=`<div class="q"><span class="qn">${n}</span><div class="opts">${L.map(l=>`<button class="opt${S.a[n]===l?" on":""}" data-n="${n}" data-l="${l}">${l}</button>`).join("")}</div></div>`}$("qs").innerHTML=h}
 $("qs").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const n=+b.dataset.n,l=b.dataset.l;if(b.dataset.i!==undefined){const a=S.a[n]=S.a[n]||[];a[+b.dataset.i]=l}else S.a[n]=(S.a[n]===l?"":l);sv();const y=scrollY;drawQs();scrollTo(0,y)};drawQs();
