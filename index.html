@@ -66,7 +66,7 @@ function stuInit(){if(location.hash.startsWith("#R:")){stuRes(location.hash.slic
     const up=c=>c.toLocaleUpperCase("az");
     kb.innerHTML=R.map((r,ri)=>`<div style="display:flex;${ri===1?"padding:0 4.2%":""}">${[...r].map(c=>c==="⇧"?key("⇧",sh?"⬆":"⇧",1.5,"s"):c==="⌫"?key("⌫","⌫",1.5,"s"):key(sh?up(c):c,sh?up(c):c)).join("")}</div>`).join("")+`<div style="display:flex">${key("␣","boşluq",4,"s")}${key("→","Növbəti ➜",2,"b")}</div>`};
    draw();ins.forEach(i=>{i.addEventListener("pointerdown",e=>{e.preventDefault();const k=+i.dataset.k;setA(k,idxAt(i,e.clientX))})});
-   kb.addEventListener("pointerdown",e=>{const b=e.target.closest("button[data-c]");if(!b)return;e.preventDefault();const c=b.dataset.c;
+   kb.addEventListener("pointerdown",e=>{const b=e.target.closest("button[data-c]");if(!b)return;e.preventDefault();const c=b.dataset.c;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
     if(c==="⇧"){sh=!sh;draw();return}
     if(ak<0)setA(0);
     if(c==="→"){if(ak<ins.length-1)setA(ak+1);return}
