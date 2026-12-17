@@ -104,7 +104,13 @@ function stuInit(){if(location.hash.startsWith("#R:")){stuRes(location.hash.slic
    document.addEventListener("touchmove",mv,{capture:true,passive:true});document.addEventListener("pointermove",mv,{capture:true,passive:true});
    document.addEventListener("touchcancel",cn,true);document.addEventListener("pointercancel",cn,true);
    document.addEventListener("touchend",()=>{ea=null},true);
-   c2.addEventListener("click",()=>{if(Date.now()-ct>500)off()});}
+   c2.addEventListener("click",()=>{if(Date.now()-ct>500)off()});
+   {const c3=document.createElement("div");c3.id="bcv3";c3.style.cssText="position:fixed;inset:0;z-index:65;background:#fff;color:#111;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;font:700 20px system-ui,sans-serif";c3.textContent="Sözlər gizlədildi. Davam etmək üçün ekrana toxun.";document.body.appendChild(c3);
+    let la=Date.now(),sa=0;const touch=()=>{la=Date.now()};
+    ["touchstart","pointerdown","keydown"].forEach(n=>document.addEventListener(n,touch,{capture:true,passive:true}));
+    c3.addEventListener("click",()=>{if(Date.now()-sa>400){c3.style.display="none";la=Date.now()}});
+    const iv=setInterval(()=>{if(st!=="run"||fin){clearInterval(iv);c3.style.display="none";return}
+     if(c3.style.display!=="flex"&&Date.now()-la>4000){c3.style.display="flex";sa=Date.now()}},500)}}
   {const ori=()=>(screen.orientation&&screen.orientation.type)||(innerWidth>innerHeight?"l":"p");let o0=ori(),bw=innerWidth,bh=innerHeight,bad=0;
    const rs=()=>setTimeout(()=>{bw=innerWidth;bh=innerHeight;bad=0},700);document.addEventListener("fullscreenchange",rs);
    const sw=setInterval(()=>{if(st!=="run"||fin){clearInterval(sw);return}
