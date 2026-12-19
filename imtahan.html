@@ -58,5 +58,9 @@ const init=()=>{const sn=String(PRE.sinif||"").replace(/\D/g,"");
 const GR=Object.keys(PM).length?Object.keys(PM).sort((a,b)=>a-b):[5,6,7,8,9,10,11];
 if(sn&&(!Object.keys(PM).length||PM[sn]))load(sn);else{$("pdf").innerHTML='<div id="msg">Sinfini seç:<div id="sel">'+GR.map(x=>'<button data-s="'+x+'">'+x+'</button>').join("")+"</div></div>";$("sel").onclick=e=>{const b=e.target.closest("button");if(b)load(b.dataset.s)}}
 };
-fetch("pdf/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(IDX=>{const E=(IDX&&IDX[ex])||{};Object.keys(E).forEach(g=>{PM[g]=[].concat(PM[g]||[],[].concat(E[g]).map(x=>"f:"+x))});init()});
+const probe=async()=>{const sg=+String(PRE.sinif||"").replace(/\D/g,"")||0,base=slug(ex||"imtahan"),cand=[];
+ for(let a=5;a<=11;a++)for(let b=a;b<=11;b++){if(sg&&!(a<=sg&&sg<=b))continue;for(const x of ["","_2","_3"])cand.push({n:base+"_"+(a===b?a:a+"-"+b)+x+".pdf",a,b})}
+ const ok=await Promise.all(cand.map(c=>fetch("pdf/"+c.n,{method:"HEAD",cache:"no-cache"}).then(r=>r.ok).catch(()=>false)));
+ cand.forEach((c,k)=>{if(!ok[k])return;for(let g=c.a;g<=c.b;g++){PM[g]=[].concat(PM[g]||[],"f:"+c.n)}})};
+probe().then(init,init);
 </script></body></html>
