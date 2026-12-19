@@ -51,10 +51,12 @@ async function load(sn,idx){const codes=[].concat(PM[sn]||[]);idx=idx||0;const t
  CUR=sn;zoom=1;return load1(sn,codes[idx])}
 async function load1(sn,code){const m=$("pdf");m.innerHTML='<div id="msg">Yüklənir…</div>';
  try{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
-  let data;if(code)data=await fsPdf(code);else{const r=await fetch("pdf/"+slug(ex||"imtahan")+"-"+sn+".pdf",{cache:"no-cache"});if(!r.ok)throw 404;data=await r.arrayBuffer()}
+  let data;if(String(code).startsWith("f:")){const r=await fetch("pdf/"+encodeURIComponent(String(code).slice(2)),{cache:"no-cache"});if(!r.ok)throw 404;data=await r.arrayBuffer()}else if(code)data=await fsPdf(code);else{const r=await fetch("pdf/"+slug(ex||"imtahan")+"-"+sn+".pdf",{cache:"no-cache"});if(!r.ok)throw 404;data=await r.arrayBuffer()}
   doc=await pdfjsLib.getDocument({data}).promise;await render()}
  catch(e){m.innerHTML='<div id="msg">'+(e===404?"Bu sinif ("+sn+") üçün imtahan PDF-i hələ yüklənməyib. Müəllimlə əlaqə saxla.":"PDF açılmadı. İnternet bağlantısını yoxla və səhifəni yenilə.")+"</div>"}}
-const sn=String(PRE.sinif||"").replace(/\D/g,"");
+const init=()=>{const sn=String(PRE.sinif||"").replace(/\D/g,"");
 const GR=Object.keys(PM).length?Object.keys(PM).sort((a,b)=>a-b):[5,6,7,8,9,10,11];
 if(sn&&(!Object.keys(PM).length||PM[sn]))load(sn);else{$("pdf").innerHTML='<div id="msg">Sinfini seç:<div id="sel">'+GR.map(x=>'<button data-s="'+x+'">'+x+'</button>').join("")+"</div></div>";$("sel").onclick=e=>{const b=e.target.closest("button");if(b)load(b.dataset.s)}}
+};
+fetch("pdf/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(IDX=>{const E=(IDX&&IDX[ex])||{};Object.keys(E).forEach(g=>{PM[g]=[].concat(PM[g]||[],[].concat(E[g]).map(x=>"f:"+x))});init()});
 </script></body></html>
