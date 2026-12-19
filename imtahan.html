@@ -6,6 +6,7 @@
 #bar{background:#1b3a8a;color:#fff;display:flex;align-items:center;gap:6px;padding:6px 10px;flex:none}
 #bar b{flex:1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bar button{background:#fff;color:#1b3a8a;border:0;border-radius:8px;font:800 16px system-ui;min-width:38px;height:34px}
+#au{flex:none;background:#fff3cd;border-bottom:2px solid #e0a800;padding:6px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}#aub{background:#1b3a8a;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:800 14px system-ui}#aub:disabled{background:#999}#aui{flex:1;font-size:13px}#aupg{flex:1 0 100%;height:6px;background:#eadfa8;border-radius:3px;overflow:hidden;display:none}#aupg i{display:block;height:100%;width:0;background:#1b3a8a}
 #tabs button{margin:0 4px 0 0;border:0;border-radius:8px;padding:6px 12px;font:700 13px system-ui;background:#fff;color:#1b3a8a}#tabs button.on{background:#ffd54a}
 #pdf{flex:1 1 0;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 0;text-align:center}
 #pdf canvas{display:block;margin:0 auto 8px;background:#fff;box-shadow:0 1px 4px #0004;max-width:none}
@@ -19,6 +20,7 @@
 #kt button{background:#1b3a8a;color:#fff;border:0;border-radius:8px;padding:6px 12px;font:700 13px system-ui}
 </style></head><body><div id="app">
 <div id="bar"><b id="ttl">İmtahan</b><button id="zm">−</button><button id="zp">+</button></div>
+<div id="au" style="display:none"><button id="aub">🎧 Dinləməni başlat</button><div id="aui"></div><div id="aupg"><i id="aup"></i></div></div>
 <div id="tabs" style="display:none;background:#14307a;padding:4px 8px;flex:none"></div>
 <div id="pdf"><div id="msg">Yüklənir…</div></div>
 <div id="dv"></div>
@@ -48,7 +50,7 @@ async function fsPdf(code){const g=async id=>{const r=await fetch(FB+"/"+id+"?ke
 let CUR=null;
 async function load(sn,idx){const codes=[].concat(PM[sn]||[]);idx=idx||0;const tb=$("tabs");
  if(codes.length>1){tb.style.display="block";tb.innerHTML=codes.map((c,i)=>'<button data-i="'+i+'" class="'+(i===idx?"on":"")+'">PDF '+(i+1)+"</button>").join("");tb.onclick=e=>{const b=e.target.closest("button");if(b)load(sn,+b.dataset.i)}}else tb.style.display="none";
- CUR=sn;zoom=1;return load1(sn,codes[idx])}
+ CUR=sn;zoom=1;setupAudio(sn);return load1(sn,codes[idx])}
 async function load1(sn,code){const m=$("pdf");m.innerHTML='<div id="msg">Yüklənir…</div>';
  try{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
   let data;if(String(code).startsWith("f:")){const r=await fetch("pdf/"+encodeURIComponent(String(code).slice(2)),{cache:"no-cache"});if(!r.ok)throw 404;data=await r.arrayBuffer()}else if(code)data=await fsPdf(code);else{const r=await fetch("pdf/"+slug(ex||"imtahan")+"-"+sn+".pdf",{cache:"no-cache"});if(!r.ok)throw 404;data=await r.arrayBuffer()}
@@ -58,9 +60,29 @@ const init=()=>{const sn=String(PRE.sinif||"").replace(/\D/g,"");
 const GR=Object.keys(PM).length?Object.keys(PM).sort((a,b)=>a-b):[5,6,7,8,9,10,11];
 if(sn&&(!Object.keys(PM).length||PM[sn]))load(sn);else{$("pdf").innerHTML='<div id="msg">Sinfini seç:<div id="sel">'+GR.map(x=>'<button data-s="'+x+'">'+x+'</button>').join("")+"</div></div>";$("sel").onclick=e=>{const b=e.target.closest("button");if(b)load(b.dataset.s)}}
 };
+const AU={};
+const ckey=g=>"au2|"+ex+"|"+(PRE.no||PRE.ad||"")+"|"+g;
+const gc=k=>{let m=0;try{m=Math.max(m,+localStorage.getItem(k)||0)}catch(e){}try{m=Math.max(m,+sessionStorage.getItem(k)||0)}catch(e){}try{const r=document.cookie.split("; ").find(x=>x.startsWith(encodeURIComponent(k)+"="));if(r)m=Math.max(m,+r.split("=")[1]||0)}catch(e){}return m};
+const sc=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}try{sessionStorage.setItem(k,v)}catch(e){}try{document.cookie=encodeURIComponent(k)+"="+v+";max-age=31536000;path=/;SameSite=Lax"}catch(e){}};
+let aEl=null;
+function setupAudio(g){const box=$("au"),f=AU[g];if(!f){box.style.display="none";return}
+ box.style.display="flex";const k=ckey(g),MAX=2,b=$("aub"),inf=$("aui"),pg=$("aupg"),bar=$("aup");
+ if(aEl){try{aEl.pause()}catch(e){}aEl=null}
+ const upd=()=>{const n=gc(k);if(n>=MAX){b.disabled=true;b.textContent="🎧 Dinləmə bitdi";inf.textContent="2 dəfə dinləmisən. Daha dinləmək olmaz.";pg.style.display="none"}else{b.disabled=false;b.textContent="🎧 Dinləməni başlat";inf.textContent="Dinləməni cəmi "+MAX+" dəfə dinləmək olar. Qalan: "+(MAX-n)+". Başladıqdan sonra dayandırmaq və geri çəkmək olmur."}};
+ upd();
+ b.onclick=()=>{if(gc(k)>=MAX)return;const a=new Audio("pdf/"+encodeURIComponent(f));aEl=a;a.preload="auto";b.disabled=true;inf.textContent="Yüklənir…";
+  a.addEventListener("playing",()=>{if(a._c)return;a._c=1;sc(k,String(gc(k)+1));inf.textContent="Dinlənilir… ("+gc(k)+"/"+MAX+"-ci dəfə)";b.textContent="🎧 Dinlənilir";pg.style.display="block"},{once:false});
+  a.addEventListener("timeupdate",()=>{if(a.duration)bar.style.width=(100*a.currentTime/a.duration)+"%"});
+  a.addEventListener("pause",()=>{if(!a.ended&&a._c&&aEl===a)a.play().catch(()=>{})});
+  a.addEventListener("ended",()=>{bar.style.width="0";upd()});
+  a.addEventListener("error",()=>{inf.textContent="Audio açılmadı. İnterneti yoxla və yenidən bas.";b.disabled=false;b.textContent="🎧 Yenidən cəhd et"});
+  a.play().catch(()=>{inf.textContent="Audio başlamadı. Yenidən bas.";b.disabled=false})}}
 const probe=async()=>{const sg=+String(PRE.sinif||"").replace(/\D/g,"")||0,base=slug(ex||"imtahan"),cand=[];
  for(let a=5;a<=11;a++)for(let b=a;b<=11;b++){if(sg&&!(a<=sg&&sg<=b))continue;for(const x of ["","_2","_3"])cand.push({n:base+"_"+(a===b?a:a+"-"+b)+x+".pdf",a,b})}
- const ok=await Promise.all(cand.map(c=>fetch("pdf/"+c.n,{method:"HEAD",cache:"no-cache"}).then(r=>r.ok).catch(()=>false)));
+ const ac=[];for(let a=5;a<=11;a++)for(let b=a;b<=11;b++){if(sg&&!(a<=sg&&sg<=b))continue;for(const e of ["mp3","m4a"])ac.push({n:base+"_"+(a===b?a:a+"-"+b)+"."+e,a,b})}
+ const hd=u=>fetch("pdf/"+u,{method:"HEAD",cache:"no-cache"}).then(r=>r.ok).catch(()=>false);
+ const aok=await Promise.all(ac.map(c=>hd(c.n)));ac.forEach((c,k)=>{if(aok[k])for(let g=c.a;g<=c.b;g++)if(!AU[g])AU[g]=c.n});
+ const ok=await Promise.all(cand.map(c=>hd(c.n)));
  cand.forEach((c,k)=>{if(!ok[k])return;for(let g=c.a;g<=c.b;g++){PM[g]=[].concat(PM[g]||[],"f:"+c.n)}})};
 probe().then(init,init);
 </script></body></html>
