@@ -6,6 +6,7 @@
 #bar{background:#1b3a8a;color:#fff;display:flex;align-items:center;gap:6px;padding:6px 10px;flex:none}
 #bar b{flex:1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bar button{background:#fff;color:#1b3a8a;border:0;border-radius:8px;font:800 16px system-ui;min-width:38px;height:34px}
+#tabs button{margin:0 4px 0 0;border:0;border-radius:8px;padding:6px 12px;font:700 13px system-ui;background:#fff;color:#1b3a8a}#tabs button.on{background:#ffd54a}
 #pdf{flex:1 1 0;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 0;text-align:center}
 #pdf canvas{display:block;margin:0 auto 8px;background:#fff;box-shadow:0 1px 4px #0004;max-width:none}
 #msg{padding:30px 16px;text-align:center;color:#444;line-height:1.5}
@@ -18,6 +19,7 @@
 #kt button{background:#1b3a8a;color:#fff;border:0;border-radius:8px;padding:6px 12px;font:700 13px system-ui}
 </style></head><body><div id="app">
 <div id="bar"><b id="ttl">İmtahan</b><button id="zm">−</button><button id="zp">+</button></div>
+<div id="tabs" style="display:none;background:#14307a;padding:4px 8px;flex:none"></div>
 <div id="pdf"><div id="msg">Yüklənir…</div></div>
 <div id="dv"></div>
 <div id="kw"><div id="kt"><span>✍️ Cavab kartı (burada işarələ)</span><button id="kb">⬆ Böyüt</button></div><iframe id="kf" title="Cavab kartı"></iframe></div>
@@ -43,9 +45,13 @@ const PM=(PRE.pm&&typeof PRE.pm==="object")?PRE.pm:{};
 async function fsPdf(code){const g=async id=>{const r=await fetch(FB+"/"+id+"?key="+FK);if(r.status===404)throw 404;if(!r.ok)throw new Error("fs"+r.status);return r.json()};
  const m=await g("pdf"+code+"m"),n=+m.fields.n.integerValue,ch=await Promise.all(Array.from({length:n},(_,i)=>g("pdf"+code+"c"+i).then(j=>j.fields.d.stringValue)));
  const bin=atob(ch.join("")),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
-async function load(sn){const m=$("pdf");m.innerHTML='<div id="msg">Yüklənir…</div>';
+let CUR=null;
+async function load(sn,idx){const codes=[].concat(PM[sn]||[]);idx=idx||0;const tb=$("tabs");
+ if(codes.length>1){tb.style.display="block";tb.innerHTML=codes.map((c,i)=>'<button data-i="'+i+'" class="'+(i===idx?"on":"")+'">PDF '+(i+1)+"</button>").join("");tb.onclick=e=>{const b=e.target.closest("button");if(b)load(sn,+b.dataset.i)}}else tb.style.display="none";
+ CUR=sn;zoom=1;return load1(sn,codes[idx])}
+async function load1(sn,code){const m=$("pdf");m.innerHTML='<div id="msg">Yüklənir…</div>';
  try{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
-  let data;if(PM[sn])data=await fsPdf(PM[sn]);else{const r=await fetch("pdf/"+slug(ex||"imtahan")+"-"+sn+".pdf",{cache:"no-cache"});if(!r.ok)throw 404;data=await r.arrayBuffer()}
+  let data;if(code)data=await fsPdf(code);else{const r=await fetch("pdf/"+slug(ex||"imtahan")+"-"+sn+".pdf",{cache:"no-cache"});if(!r.ok)throw 404;data=await r.arrayBuffer()}
   doc=await pdfjsLib.getDocument({data}).promise;await render()}
  catch(e){m.innerHTML='<div id="msg">'+(e===404?"Bu sinif ("+sn+") üçün imtahan PDF-i hələ yüklənməyib. Müəllimlə əlaqə saxla.":"PDF açılmadı. İnternet bağlantısını yoxla və səhifəni yenilə.")+"</div>"}}
 const sn=String(PRE.sinif||"").replace(/\D/g,"");
