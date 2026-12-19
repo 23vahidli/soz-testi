@@ -61,7 +61,7 @@ const GR=Object.keys(PM).length?Object.keys(PM).sort((a,b)=>a-b):[5,6,7,8,9,10,1
 if(sn&&(!Object.keys(PM).length||PM[sn]))load(sn);else{$("pdf").innerHTML='<div id="msg">Sinfini seç:<div id="sel">'+GR.map(x=>'<button data-s="'+x+'">'+x+'</button>').join("")+"</div></div>";$("sel").onclick=e=>{const b=e.target.closest("button");if(b)load(b.dataset.s)}}
 };
 const AU={};
-const ckey=g=>"au2|"+ex+"|"+(PRE.no||PRE.ad||"")+"|"+g;
+const ckey=g=>"au3|"+location.hash.slice(1);
 const gc=k=>{let m=0;try{m=Math.max(m,+localStorage.getItem(k)||0)}catch(e){}try{m=Math.max(m,+sessionStorage.getItem(k)||0)}catch(e){}try{const r=document.cookie.split("; ").find(x=>x.startsWith(encodeURIComponent(k)+"="));if(r)m=Math.max(m,+r.split("=")[1]||0)}catch(e){}return m};
 const sc=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}try{sessionStorage.setItem(k,v)}catch(e){}try{document.cookie=encodeURIComponent(k)+"="+v+";max-age=31536000;path=/;SameSite=Lax"}catch(e){}};
 let aEl=null;
