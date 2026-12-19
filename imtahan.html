@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>İmtahan</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#dfe3ec;font:600 14px system-ui,Arial,sans-serif;color:#14213d;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100dvh}
+#bar{background:#1b3a8a;color:#fff;display:flex;align-items:center;gap:6px;padding:6px 10px;flex:none}
+#bar b{flex:1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar button{background:#fff;color:#1b3a8a;border:0;border-radius:8px;font:800 16px system-ui;min-width:38px;height:34px}
+#pdf{flex:1 1 0;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 0;text-align:center}
+#pdf canvas{display:block;margin:0 auto 8px;background:#fff;box-shadow:0 1px 4px #0004;max-width:none}
+#msg{padding:30px 16px;text-align:center;color:#444;line-height:1.5}
+#sel button{margin:4px;font:800 18px system-ui;width:56px;height:48px;border-radius:12px;border:2px solid #1b3a8a;background:#fff;color:#1b3a8a}
+#dv{flex:none;height:8px;background:#1b3a8a;cursor:row-resize}
+#kw{flex:none;height:46%;background:#eef2fb;display:flex;flex-direction:column;min-height:0}
+#kw.big{height:88%}
+#kw iframe{flex:1;width:100%;border:0;min-height:0}
+#kt{flex:none;display:flex;justify-content:space-between;align-items:center;padding:4px 10px;background:#fff;border-bottom:1px solid #c7d0e8;font-size:13px}
+#kt button{background:#1b3a8a;color:#fff;border:0;border-radius:8px;padding:6px 12px;font:700 13px system-ui}
+</style></head><body><div id="app">
+<div id="bar"><b id="ttl">İmtahan</b><button id="zm">−</button><button id="zp">+</button></div>
+<div id="pdf"><div id="msg">Yüklənir…</div></div>
+<div id="dv"></div>
+<div id="kw"><div id="kt"><span>✍️ Cavab kartı (burada işarələ)</span><button id="kb">⬆ Böyüt</button></div><iframe id="kf" title="Cavab kartı"></iframe></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const hp=(location.hash||"").slice(1),ci=hp.indexOf("~");let ex="",PRE={};
+try{ex=decodeURIComponent(ci<0?hp:hp.slice(0,ci)).slice(0,40)}catch(e){}
+if(ci>=0){try{PRE=JSON.parse(decodeURIComponent(escape(atob(hp.slice(ci+1).replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){PRE={}}}
+$("ttl").textContent="İmtahan "+ex;
+$("kf").src="kart.html"+location.hash;
+let kb=false;$("kb").onclick=()=>{kb=!kb;$("kw").classList.toggle("big",kb);$("kb").textContent=kb?"⬇ Kiçilt":"⬆ Böyüt"};
+let doc=null,zoom=1,tk=0;
+const slug=s=>String(s).trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+async function render(){const my=++tk,host=$("pdf"),y=host.scrollTop;host.innerHTML="";const W=Math.min(host.clientWidth,900)*zoom,dpr=Math.min(window.devicePixelRatio||1,2.5);
+ for(let n=1;n<=doc.numPages;n++){if(my!==tk)return;const pg=await doc.getPage(n),v0=pg.getViewport({scale:1}),sc=W/v0.width,v=pg.getViewport({scale:sc*dpr}),c=document.createElement("canvas");
+  c.width=v.width;c.height=v.height;c.style.width=W+"px";c.style.height=(v.height/dpr)+"px";host.appendChild(c);await pg.render({canvasContext:c.getContext("2d"),viewport:v}).promise}
+ host.scrollTop=y}
+$("zp").onclick=()=>{if(doc&&zoom<2.6){zoom=+(zoom+.3).toFixed(1);render()}};$("zm").onclick=()=>{if(doc&&zoom>.7){zoom=+(zoom-.3).toFixed(1);render()}};
+async function load(sn){const m=$("pdf");m.innerHTML='<div id="msg">Yüklənir…</div>';
+ try{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+  const r=await fetch("pdf/"+slug(ex||"imtahan")+"-"+sn+".pdf",{cache:"no-cache"});if(!r.ok)throw 404;
+  doc=await pdfjsLib.getDocument({data:await r.arrayBuffer()}).promise;await render()}
+ catch(e){m.innerHTML='<div id="msg">'+(e===404?"Bu sinif ("+sn+") üçün imtahan PDF-i hələ yüklənməyib. Müəllimlə əlaqə saxla.":"PDF açılmadı. İnternet bağlantısını yoxla və səhifəni yenilə.")+"</div>"}}
+const sn=String(PRE.sinif||"").replace(/\D/g,"");
+if(sn)load(sn);else{$("pdf").innerHTML='<div id="msg">Sinfini seç:<div id="sel">'+[5,6,7,8,9,10,11].map(x=>'<button data-s="'+x+'">'+x+'</button>').join("")+"</div></div>";$("sel").onclick=e=>{const b=e.target.closest("button");if(b)load(b.dataset.s)}}
+</script></body></html>
