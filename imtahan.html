@@ -38,11 +38,17 @@ async function render(){const my=++tk,host=$("pdf"),y=host.scrollTop;host.innerH
   c.width=v.width;c.height=v.height;c.style.width=W+"px";c.style.height=(v.height/dpr)+"px";host.appendChild(c);await pg.render({canvasContext:c.getContext("2d"),viewport:v}).promise}
  host.scrollTop=y}
 $("zp").onclick=()=>{if(doc&&zoom<2.6){zoom=+(zoom+.3).toFixed(1);render()}};$("zm").onclick=()=>{if(doc&&zoom>.7){zoom=+(zoom-.3).toFixed(1);render()}};
+const FB="https://firestore.googleapis.com/v1/projects/soz-testi/databases/(default)/documents/links",FK="AIzaSyD38aMiiIxBRWXwq9HVGlUz3uj1a-5LV9M";
+const PM=(PRE.pm&&typeof PRE.pm==="object")?PRE.pm:{};
+async function fsPdf(code){const g=async id=>{const r=await fetch(FB+"/"+id+"?key="+FK);if(r.status===404)throw 404;if(!r.ok)throw new Error("fs"+r.status);return r.json()};
+ const m=await g("pdf"+code+"m"),n=+m.fields.n.integerValue,ch=await Promise.all(Array.from({length:n},(_,i)=>g("pdf"+code+"c"+i).then(j=>j.fields.d.stringValue)));
+ const bin=atob(ch.join("")),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
 async function load(sn){const m=$("pdf");m.innerHTML='<div id="msg">Yüklənir…</div>';
  try{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
-  const r=await fetch("pdf/"+slug(ex||"imtahan")+"-"+sn+".pdf",{cache:"no-cache"});if(!r.ok)throw 404;
-  doc=await pdfjsLib.getDocument({data:await r.arrayBuffer()}).promise;await render()}
+  let data;if(PM[sn])data=await fsPdf(PM[sn]);else{const r=await fetch("pdf/"+slug(ex||"imtahan")+"-"+sn+".pdf",{cache:"no-cache"});if(!r.ok)throw 404;data=await r.arrayBuffer()}
+  doc=await pdfjsLib.getDocument({data}).promise;await render()}
  catch(e){m.innerHTML='<div id="msg">'+(e===404?"Bu sinif ("+sn+") üçün imtahan PDF-i hələ yüklənməyib. Müəllimlə əlaqə saxla.":"PDF açılmadı. İnternet bağlantısını yoxla və səhifəni yenilə.")+"</div>"}}
 const sn=String(PRE.sinif||"").replace(/\D/g,"");
-if(sn)load(sn);else{$("pdf").innerHTML='<div id="msg">Sinfini seç:<div id="sel">'+[5,6,7,8,9,10,11].map(x=>'<button data-s="'+x+'">'+x+'</button>').join("")+"</div></div>";$("sel").onclick=e=>{const b=e.target.closest("button");if(b)load(b.dataset.s)}}
+const GR=Object.keys(PM).length?Object.keys(PM).sort((a,b)=>a-b):[5,6,7,8,9,10,11];
+if(sn&&(!Object.keys(PM).length||PM[sn]))load(sn);else{$("pdf").innerHTML='<div id="msg">Sinfini seç:<div id="sel">'+GR.map(x=>'<button data-s="'+x+'">'+x+'</button>').join("")+"</div></div>";$("sel").onclick=e=>{const b=e.target.closest("button");if(b)load(b.dataset.s)}}
 </script></body></html>
